@@ -1,0 +1,9 @@
+displayName = Hellfire Abyssal Terraria
+author = Nexus & Hellfire Abyss Team
+version = 0.2.28
+
+modReference = Luminance, SubWorldLibrary, DAYBREAK
+
+weakReference = CalamityMod, CalamityMusic, ThoriumMod, FargoWiltaSouls, SpookyMod, StarlightRiver, FargoWiltaMusic, FargoWilta, TGodsMod, CGodsMusic, BossChecklist
+
+sortAfter = CalamityMod, CalamityMusic, ThoriumMod, FargoWiltaSouls, SpookyMod, StarlightRiver, FargoWiltaMusic, FargoWilta, TGodsMod, CGodsMusic, BossChecklist

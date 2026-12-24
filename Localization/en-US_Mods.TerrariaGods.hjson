@@ -1,0 +1,49 @@
+# This file will automatically update with entries for new content after a build and reload.
+# Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
+
+Items: {
+	HellfireGreatsword: {
+		DisplayName: Hellfire Greatsword
+		Tooltip:
+			'''
+			Template of an item
+			Replacing this tooltip is duty 
+			It's snowing on Mt.Fuji
+			'''
+	}
+
+	CinderIdol: {
+		DisplayName: Cinder Idol
+		Tooltip: ""
+	}
+
+	AbyssalCinder: {
+		DisplayName: Abyssal Cinder
+		Tooltip: ""
+	}
+
+	AbyssalGodslayer: {
+		DisplayName: Abyssal Godslayer
+		Tooltip: ""
+	}
+
+	BrimstoneCataclysm: {
+		DisplayName: Brimstone Cataclysm
+		Tooltip: ""
+	}
+
+	FieryGreatsword: {
+		DisplayName: Fiery Greatsword
+		Tooltip: ""
+	}
+}
+
+NPCs: {
+	HellfireWarden.DisplayName: Hellfire Warden
+	AbyssalEmberling.DisplayName: Abyssal Emberling
+}
+
+Projectiles: {
+	HellfireAbyssSlash.DisplayName: Hellfire Abyss Slash
+	HellfireProjectile.DisplayName: Hellfire Projectile
+}
