@@ -1,6 +1,6 @@
 displayName = Hellfire Abyssal Terraria
 author = Nexus & Hellfire Abyss Team
-version = 0.2.32
+version = 0.2.4.05
 
 modReference = Luminance, SubWorldLibrary, DAYBREAK
 
