@@ -1,0 +1,57 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using TGodsMod.Common.Systems;
+
+namespace TGodsMod.Content.NPCs.Bosses
+{
+    [AutoloadBossHead]
+        public class Aurelius : ModNPC
+            {
+                    public override string Texture => "Terraria/Images/NPC_" + NPCID.HallowBoss;
+                            public override string BossHeadTexture => "Terraria/Images/NPC_Head_Boss_" + NPCID.HallowBoss;
+
+                                    public override void SetStaticDefaults()
+                                            {
+                                                        Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.HallowBoss];
+                                                                    NPCID.Sets.MPAllowedEnemies[Type] = true;
+                                                                            }
+
+                                                                                    public override void SetDefaults()
+                                                                                            {
+                                                                                                        NPC.width = 110;
+                                                                                                                    NPC.height = 130;
+                                                                                                                                NPC.damage = 340;
+                                                                                                                                            NPC.defense = 175;
+                                                                                                                                                        NPC.lifeMax = 26500000; // Matches your 26,500,000 HP PCS milestone
+                                                                                                                                                                    NPC.HitSound = SoundID.NPCHit5;
+                                                                                                                                                                                NPC.DeathSound = SoundID.NPCDeath61;
+                                                                                                                                                                                            NPC.knockBackResist = 0f;
+                                                                                                                                                                                                        NPC.noGravity = true;
+                                                                                                                                                                                                                    NPC.noTileCollide = true;
+                                                                                                                                                                                                                                NPC.value = Item.buyPrice(platinum: 15);
+                                                                                                                                                                                                                                            NPC.boss = true;
+                                                                                                                                                                                                                                                        NPC.npcSlots = 20f;
+                                                                                                                                                                                                                                                                    NPC.color = new Color(255, 235, 120); // Ascended Golden Sovereign tint
+                                                                                                                                                                                                                                                                                NPC.aiStyle = NPCAIStyleID.EmpressOfLight;
+                                                                                                                                                                                                                                                                                            AIType = NPCID.HallowBoss;
+                                                                                                                                                                                                                                                                                                        AnimationType = NPCID.HallowBoss;
+                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                        public override void AI()
+                                                                                                                                                                                                                                                                                                                                {
+                                                                                                                                                                                                                                                                                                                                            Lighting.AddLight(NPC.Center, 1.1f, 0.95f, 0.4f);
+                                                                                                                                                                                                                                                                                                                                                        if (Main.rand.NextBool(2))
+                                                                                                                                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                                                                                                                                                    Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GoldFlame, Scale: 2f);
+                                                                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                public override void OnKill()
+                                                                                                                                                                                                                                                                                                                                                                                                                        {
+                                                                                                                                                                                                                                                                                                                                                                                                                                    CosmosWorldSystem.downedAurelius = true;
+                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                
