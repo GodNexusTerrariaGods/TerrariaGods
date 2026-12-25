@@ -1,0 +1,113 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Chat;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+
+namespace TGodsMod.Content.Items.Placeables
+{
+        public class CosmosOre : ModItem
+            {
+                        public override string Texture => "Terraria/Images/Item_" + ItemID.Meteorite;
+
+                                public override void SetStaticDefaults() => Item.ResearchUnlockCount = 100;
+
+                                        public override void SetDefaults()
+                                                {
+                                                                Item.DefaultToPlaceableTile(ModContent.TileType<CosmosOreTile>());
+                                                                            Item.width = 16;
+                                                                                        Item.height = 16;
+                                                                                                    Item.value = Item.sellPrice(silver: 40);
+                                                                                                                Item.rare = ItemRarityID.Orange;
+                                                                                                                            Item.color = new Color(160, 90, 255);
+                                                }
+            }
+
+                public class CosmosOreTile : ModTile
+                    {
+                                public override string Texture => "Terraria/Images/Tiles_" + TileID.Meteorite;
+
+                                        public override void SetStaticDefaults()
+                                                {
+                                                                TileID.Sets.Ore[Type] = true;
+                                                                            Main.tileSpelunker[Type] = true;
+                                                                                        Main.tileOreFinderPriority[Type] = 450;
+                                                                                                    Main.tileSolid[Type] = true;
+                                                                                                                Main.tileBlockLight[Type] = true;
+
+                                                                                                                            LocalizedText name = CreateMapEntryName();
+                                                                                                                                        AddMapEntry(new Color(160, 90, 255), name);
+
+                                                                                                                                                    DustType = DustID.PurpleTorch;
+                                                                                                                                                                HitSound = SoundID.Tink;
+                                                                                                                                                                            MinPick = 65; // Requires Nightmare / Deathbringer Pickaxe
+                                                }
+                    }
+
+                        public class CosmosBar : ModItem
+                            {
+                                        public override string Texture => "Terraria/Images/Item_" + ItemID.MeteoriteBar;
+
+                                                public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
+
+                                                        public override void SetDefaults()
+                                                                {
+                                                                                Item.width = 30;
+                                                                                            Item.height = 24;
+                                                                                                        Item.maxStack = 9999;
+                                                                                                                    Item.value = Item.sellPrice(gold: 1, silver: 50);
+                                                                                                                                Item.rare = ItemRarityID.Orange;
+                                                                                                                                            Item.color = new Color(175, 100, 255);
+                                                                }
+
+                                                                        public override void AddRecipes()
+                                                                                {
+                                                                                                // 3 materials (fits your 3-to-8 material crafting rule)
+                                                                                                            CreateRecipe()
+                                                                                                                            .AddIngredient<CosmosOre>(4)
+                                                                                                                                            .AddIngredient(ItemID.HellstoneBar, 1)
+                                                                                                                                                            .AddIngredient(ItemID.FallenStar, 2)
+                                                                                                                                                                            .AddTile(TileID.Hellforge)
+                                                                                                                                                                                            .Register();
+                                                                                }
+                            }
+
+                                public class PHMCosmosSystem : ModSystem
+                                    {
+                                                public static bool spawnedCosmosOre = false;
+
+                                                        public override void ClearWorld() => spawnedCosmosOre = false;
+                                                                public override void SaveWorldData(TagCompound tag) { if (spawnedCosmosOre) tag["spawnedCosmosOre"] = true; }
+                                                                        public override void LoadWorldData(TagCompound tag) => spawnedCosmosOre = tag.ContainsKey("spawnedCosmosOre");
+
+                                                                                public static void GenerateCosmosOre()
+                                                                                        {
+                                                                                                        if (spawnedCosmosOre) return;
+                                                                                                                    spawnedCosmosOre = true;
+
+                                                                                                                                if (Main.netMode != NetmodeID.MultiplayerClient)
+                                                                                                                                            {
+                                                                                                                                                                ChatHelper.BroadcastChatMessage(
+                                                                                                                                                                                        NetworkText.FromLiteral("The Cosmos fractures... Cosmos Ore has formed beneath the earth!"),
+                                                                                                                                                                                                            new Color(170, 95, 255)
+                                                                                                                                                                );
+                                                                                                                                            }
+
+                                                                                                                                                        int veins = (int)(Main.maxTilesX * Main.maxTilesY * 0.00005);
+                                                                                                                                                                    for (int k = 0; k < veins; k++)
+                                                                                                                                                                                {
+                                                                                                                                                                                                    int x = WorldGen.genRand.Next(100, Main.maxTilesX - 100);
+                                                                                                                                                                                                                    int y = WorldGen.genRand.Next((int)GenVars.worldSurfaceLow, Main.maxTilesY - 200);
+                                                                                                                                                                                                                                    WorldGen.TileRunner(x, y, WorldGen.genRand.Next(5, 8), WorldGen.genRand.Next(4, 7), ModContent.TileType<CosmosOreTile>());
+                                                                                                                                                                                }
+                                                                                        }
+                                    }
+}
+
+                                                                                                                                                                )
+                                                                                                                                            }
+                                                }
+            }
+}
